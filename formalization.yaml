@@ -1,0 +1,92 @@
+version: "v0.4"
+project:
+  name: "Right Fox columns and propagation of rank bounds"
+  description: >-
+    A word identity and a depth-independent estimate for finite trees of
+    unnormalized rank data. The leaves model small widths, fixed prime bounds
+    and permuted blocks. Splits, reductions and paid changes preserve a
+    linear bound with one coefficient. A binary selection lemma passes a
+    threshold to a positive-cokernel child. The geometric and group inputs
+    to these results are separate from these four formal statements.
+  authors:
+    - Jacob A. Sussman
+  responsible_maintainers:
+    - Jacob A. Sussman
+  license: Apache-2.0
+classification:
+  arxiv: ["math.GR", "math.CO"]
+  msc2020: ["20F05", "15A03", "05B35"]
+sources:
+  - title: "Fox ranks under iterated reduction"
+    authors: ["Jacob A. Sussman"]
+    type: paper
+    relationship: formalizes
+    location: "paper/main.tex in this repository, equation (4), Lemma 4.1 and Proposition 5.1"
+    id: "https://github.com/jacobalansussman/matroid-fox-ranks/blob/main/paper/Fox-Ranks.pdf"
+    note: "Four components of the paper, as specified in alignment."
+    license: Apache-2.0
+  - title: "Free differential calculus. I. Derivation in the free group ring"
+    authors: ["Ralph H. Fox"]
+    type: article
+    location: "Annals of Mathematics 57 (1953), 547–560"
+    relationship: background
+  - title: "Interaction between skew-representability, tensor products, extension properties, and rank inequalities"
+    type: preprint
+    id: "https://arxiv.org/abs/2507.10709v2"
+    relationship: background
+    note: "Section 8, Question 5(c) motivates the paper and is outside the formal claims."
+status:
+  scope: >-
+    The solution proves the suffix identity on vectors, two conditional
+    inequalities for a tree of dimensions and a binary selection result.
+    Four deliberate holes in the separate Challenge are excluded from the
+    count below. There are no missing proofs or definitions in Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        OpenAI ChatGPT and Codex developed the arguments, wrote the Lean
+        declarations and proofs and ran Lean, export comparison, additional
+        kernel checks and exact finite Python experiments.
+  notes: "Jacob A. Sussman directed the project. No independent human review is claimed."
+fidelity:
+  divergences: >-
+    The word identity is evaluated on a vector under explicit additive laws.
+    The reduction theorem assumes integer data satisfying each local
+    inequality. Selection uses rational thresholds by cross multiplication.
+    No identification of these data with a specific group or matroid is
+    formalized. The broader research mission is outside the compared project.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Local Lean 4.37.1 replay and con-ron verified comparison passed.
+    NanoDa, lean4lean and leanchecker-paranoid accepted the solution export.
+    No Palomar decision or complete verification of the paper is claimed.
+alignment:
+  namespace: FoxRanks
+  statements:
+    - source: "Equation (4)"
+      lean: FoxRanks.fox
+      module: Solution
+      status: proved
+      note: "Action of a single right Fox column on any input vector."
+    - source: "Lemma 4.1, tree estimate"
+      lean: FoxRanks.propagate
+      module: Solution
+      status: proved
+      note: "All leaf and transition inequalities are visible in Tree."
+    - source: "Lemma 4.1, root estimate"
+      lean: FoxRanks.descent
+      module: Solution
+      status: proved
+      note: "Assumes moved dimension is at most residual rank plus cokernel dimension."
+    - source: "Proposition 5.1, binary selection step"
+      lean: FoxRanks.select
+      module: Solution
+      status: proved
+      note: "Only the choice of one of two children at a rational threshold."

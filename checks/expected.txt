@@ -1,0 +1,6 @@
+n 2 p 2 tuples, nontrivial exact, positive cokernel 36 0 8
+n 2 p 3 tuples, nontrivial exact, positive cokernel 2304 0 261
+n 3 p 2 tuples, nontrivial exact, positive cokernel 28224 0 3584
+120 extension and perturbation tests, 10 unitriangular depths
+60 permuted-block tests in three characteristics
+30 exact rational reductions at 2, 3, 5

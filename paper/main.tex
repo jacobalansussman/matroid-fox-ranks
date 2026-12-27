@@ -1,0 +1,488 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.9in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Fox ranks under iterated reduction},pdfauthor={Jacob A. Sussman}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\UT}{\mathsf{UTens}}
+\newcommand{\LS}{\mathsf{LimSRep}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\dd}{\dim_D}
+\newcommand{\kk}{\dim_K}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ol}{\overline}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Endo}{\operatorname{End}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GG}{\Gamma}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\al}{\alpha}
+\newcommand{\ze}{\zeta}
+\newcommand{\mi}{\mu}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\cok}{\operatorname{coker}}
+\begin{document}
+\title[Fox ranks under iterated reduction]{Fox ranks under iterated reduction\\[4pt]
+{\normalfont\itshape Irreducible tests for a matroid with fractional tensor towers}}
+\date{December 27, 2026}
+\author{Jacob A. Sussman}
+\begin{abstract}
+We construct a finitely presented infinite perfect group with no nontrivial finite-dimensional representations over division rings. In each fixed positive characteristic, the dimension moved by an arbitrary tuple is bounded by a constant times its total relator rank. A right Fox matrix carries this bound through invariant flags, changes of residue characteristic and decompositions permuted by the generators. The bound does not deteriorate with the depth of reduction. We construct a simple connected rank-three matroid admitting tensor towers of every finite depth. Approximation of its ranks over division rings is equivalent to the existence of nontrivial irreducible tuples of arbitrarily small relative relator rank. One may require these tuples to remain irreducible and primitive after every admissible reduction. We also bound the cost of removing denominators in characteristic zero. The unrestricted equality of the two matroid classes remains open here.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $G=\langle S\mid\mathcal R\rangle$ be finitely presented, with $m=|S|\ge1$. An evaluation is a tuple $A=(A_s)_{s\in S}$ of invertible matrices on a finite right space $V=D^d$ over a division ring. The tuple need not satisfy any relator. Define the unnormalized quantities
+\[
+ \al(A)=\sum_{r\in\mathcal R}\rk_D(r(A)-I),\qquad
+ \mi(A)=\dim_D\sum_{s\in S}(A_s-I)V .
+\]
+The second number measures the space moved by the tuple. In the group constructed below the sole exact evaluation in every finite width is the identity tuple.
+
+\begin{theorem}\label{main}
+There is a finitely presented infinite perfect group $G$ with the following properties.
+\begin{enumerate}
+\item For each prime $p$ there is a positive integer $C_p$ such that $\mi\le C_p\al$ in every width over every division ring of characteristic $p$. In characteristic zero $\al=0$ still implies $\mi=0$.
+\item For each fixed integer $b\ge1$ and finite set of primes $P$, the bound
+\begin{equation}\label{global}
+             \mi(A)\le (1+mK)\al(A),\qquad
+       K=\max\big(\{b,2C_2\}\cup\{C_p:p\in P\}\big)
+\end{equation}
+holds for any tuple that can be reduced by the following operations to pieces of width at most $b$ or of characteristic in $P$. The operations can be nested in any order to any finite depth.
+\begin{enumerate}
+\item[(i)] Pass to the successive quotients of a common invariant flag.
+\item[(ii)] Choose a basis in which generators and inverses lie over a valuation ring and reduce to the residue division ring. Rank-preserving scalar extensions are also allowed.
+\item[(iii)] For a direct sum of spaces permuted by all the generators, discard the summands in nonsingleton orbits and continue separately on each fixed summand.
+\end{enumerate}
+\item There is a simple connected rank-three matroid $M_G\in\UT$ with
+\begin{equation}\label{test}
+ M_G\in\LS\quad\Longleftrightarrow\quad
+ \inf_{\substack{D,d,A\\A\ {\rm irreducible,\ nontrivial}}}
+                       \frac{\al(A)}d=0 .
+\end{equation}
+In the zero-infimum case, there are witnessing tuples that stay nontrivial, irreducible and primitive under every sequence of operations of type (ii). In fact this holds for every change of the same width that does not increase the total relator rank or decrease the Fox cokernel dimension of Section~\ref{fox}.
+\end{enumerate}
+\end{theorem}
+
+Irreducibility here refers to the action of the \emph{free} generators on $V$, and means there is no proper nonzero common invariant right subspace. Primitive means that no direct sum with at least two nonzero summands is permuted. A valuation ring in a division ring is understood in the two-sided sense specified in Section~\ref{reduction}. The last assertion concerns any finite sequence of admissible changes, including the empty sequence.
+
+The matroid question of B\'erczi et al.\ \cite[Section 8, Question 5(c)]{B} asks whether $\UT=\LS$ for finite connected matroids. Membership in $\UT$ means admitting chains of every finite length of polymatroid tensor steps starting from the matroid rank. A step from $f$ on $E$ to $g$ on $E\times\{0,1,2\}$ requires $g(X\times J)=f(X)\min(2,|J|)$. Membership in $\LS$ means pointwise approximation of ranks by dimensions of sums of subspaces divided by positive integers, allowing varying division rings. The known inclusion is $\LS\subseteq\UT$.
+
+Theorem~\ref{main} is a test for a new candidate. A positive infimum in \eqref{test} would refute the proposed equality. The estimate \eqref{global} only covers tuples admitting the stated reductions. We do not know whether the remaining tuples have a positive infimum.
+
+\subsection{Context and method}
+There are three distinctions relevant to this test. Chen, Li and Wang \cite{CLW} classify \emph{exact} skew characteristic sets with a prescribed fold. The construction in \cite{G} handles varying widths and approximation over commutative fields, including characteristic-dependent rank gaps. Here the gaps are required over arbitrary division rings, and the final test permits the characteristic to change with the width. The constants $C_p$ come from separate finite certificates. No uniformity in $p$ follows from their construction.
+
+Our input is the finite incidence data in Jaikin-Zapirain's account \cite{J} of the direct-finiteness construction. We place a separate obstruction for each prime in a single finitely presented group, then arrange normal generation. The key to iterating reductions is to track a cokernel alongside the relator errors. The two quantities change in opposite directions under specialization and satisfy complementary inequalities across a flag. Only the last step of the argument converts a cokernel estimate back into a moved dimension.
+
+\section{A perfect group carrying all prime obstructions}\label{group}
+
+\subsection{A common obstruction}
+We use a finitely presented group $\Gamma$ with an infinite-order word $h$ such that
+\begin{equation}\label{old}
+ \rk_D(I-h(A))\le c_p\al_\Gamma(A)
+ \quad(\operatorname{char}D=p),\qquad
+ \al_\Gamma(A)=0\ \Longrightarrow\ h(A)=I\quad\text{in all characteristics}.
+\end{equation}
+Here $\al_\Gamma$ uses a fixed finite presentation. Appendix~\ref{allp} gives the construction and the finite algebra responsible for the inequality. The normal closure of $h$ in an arbitrary finitely presented overgroup obtained by embedding need not contain its generators. We arrange this explicitly.
+
+\subsection{Two copies with interchanged subgroups}
+Write $s_1,\ldots,s_n$ for the generators of $\Gamma$. Adjoin a free letter $a$ and put $s_0=1$. To $\Gamma*\langle a\rangle$ adjoin stable letters $t_0,\ldots,t_n$ with relations
+\[
+                       t_i h t_i^{-1}=s_i a\qquad (0\le i\le n).
+\]
+These are HNN extensions along infinite cyclic subgroups, since $s_i a$ has $a$-exponent one. Denote the resulting group by $L$. In its base group put
+\[
+                    b_i=a^{i+1}ha^{-(i+1)}\qquad(0\le i\le n).
+\]
+The $b_i$ freely generate their subgroup. Indeed a nonempty reduced product grouped into alternating nonzero powers of distinct consecutive $b_i$ has a reduced free product expression with nonzero intervening $a$-powers and nontrivial $h$-powers. The two outer $a$-powers also survive, so this subgroup meets $\langle h\rangle$ trivially. Its elements have $a$-exponent zero, hence it meets each $\langle s_i a\rangle$ trivially. The HNN normal form theorem \cite{N} therefore makes the list of all $t_i,b_i$ a free basis of its subgroup. In a reduced word on the list no nonempty intervening $b$-word can give a pinch.
+
+Amalgamate two copies $L,L'$ over these free subgroups by $t_i=b_i'$ and $b_i=t_i'$. Call the group $G$. It has a finite presentation, and the amalgam normal form embeds each copy, so $h$ has infinite order. Killing $h$ kills $a$ and all the $s_i$, then the $b_i$, hence the $t_i'$. The primed relations now give $h'=a'=s_i'a'$ for $i\ge1$. This kills all $s_i'$, hence $h',a'$ and all $b_i'$. It follows that $t_i=1$ as well. Thus $h$ normally generates $G$.
+
+Use the presentation with both copies and the indicated identifications. In each copy, \eqref{old} kills its marked word in every exact finite-dimensional representation. Normal generation then kills the whole representation. In particular the finitely generated abelianization is trivial, since a nontrivial one would have a nontrivial finite cyclic quotient. This proves perfectness.
+
+For each generator fix an expression modulo the defining relators as a product of conjugates of $h^{\pm1}$. In the free group the discrepancy is a finite product of conjugates of defining relators or their inverses. Use $\rk(I-XY)\le\rk(I-X)+\rk(I-Y)$ and invariance of this rank under conjugation and inversion of the word. Summing and applying \eqref{old} gives $\mi\le C_p\al$ as asserted in part 1.
+
+\section{A quantity that passes through extensions}\label{fox}
+
+We now work with any finitely presented perfect group. Form the $m$ by $|\mathcal R|$ matrix $F$ over the integral free group ring of right Fox derivatives \cite{Fox}. To fix the convention, a relator word contributes in row $s$ the sum of the suffixes after each $s$ minus the sum of $s^{-1}$ times the suffix after each $s^{-1}$. The final suffix is the empty word. Put
+\[
+     X(A)=[\, A_s-I\,]_{s\in S},\qquad
+     \ze(A)=md-\rk_D F(A).
+\]
+We use a horizontal row of blocks for $X$. Telescoping from the right gives
+\begin{equation}\label{foxid}
+               X(A) F(A)=[\,r(A)-I\,]_{r\in\mathcal R}.
+\end{equation}
+
+\begin{lemma}\label{compare}
+For every evaluation,
+\[
+                   \mi(A)-\al(A)\le\ze(A)\le m\mi(A).
+\]
+\end{lemma}
+\begin{proof}
+The image of $F(A)$ has codimension $\ze(A)$ in $V^m$. By \eqref{foxid}, its image under $X(A)$ has dimension at most $\al(A)$. This proves the first bound.
+
+Let $W=\im X(A)$. Each generator and its inverse preserve $W$ and act trivially on $V/W$. The augmentation $F(1)$ is the integer matrix of relator exponent sums. Its columns generate $\ZZ^m$ by perfectness, so it has a right inverse over $\ZZ$. Thus $F(A)$ surjects after projection to $(V/W)^m$. The remaining cokernel has dimension at most $m\dim_D W$.
+\end{proof}
+
+The distinction between $\ze$ and $\mi$ is essential to the following argument. An upper triangular extension of trivial actions can move nearly every dimension. The Fox matrix measures how much of that movement can persist at small relator cost.
+
+\begin{lemma}\label{flag}
+For a common invariant flag with successive evaluations $A_i$,
+\[
+       \sum_i\al(A_i)\le\al(A),\qquad
+       \ze(A)\le\sum_i\ze(A_i).
+\]
+\end{lemma}
+\begin{proof}
+Each invariant subspace is preserved also by the inverses, by finite dimension. In coordinates adapted to the flag, the relator residuals are block upper triangular. After grouping the input and output summands by the flag levels, so is the rectangular matrix $F(A)$. Rank dominates the sum of diagonal block ranks, by projecting to the last quotient and inducting on the preceding subspace. Subtract the latter rank bound from $md$ to obtain the cokernel bound.
+\end{proof}
+
+For example, a tuple of upper unitriangular matrices always has $\mi(A)\le\al(A)$ for a perfect presentation. Every diagonal quotient is trivial, hence $\ze(A)=0$. There is no factor depending on the length of the flag.
+
+\section{Reduction and block permutations}\label{reduction}
+
+\subsection{Reduction of coefficients}
+Let $\mathcal O\subset D$ be a local subring with a two-sided maximal ideal $\mathfrak m$, all elements outside $\mathfrak m$ units of $\mathcal O$, and residue division ring $D_0$. This includes valuation rings, where one can in addition require $x$ or $x^{-1}$ in $\mathcal O$ for every nonzero $x\in D$. We use only the stated local properties. For any matrix $B$ over $\mathcal O$,
+\[
+                       \rk_{D_0}\bar B\le\rk_D B.
+\]
+Indeed a nonzero residue entry lifts to a unit, permitting a pivot over $\mathcal O$. Induct on the residue rank after eliminating its row and column.
+
+If all $A_s$ and $A_s^{-1}$ lie over $\mathcal O$, reduction commutes with the word operations. Consequently
+\begin{equation}\label{reduce}
+                \al(\bar A)\le\al(A),\qquad
+                \ze(\bar A)\ge\ze(A).
+\end{equation}
+Both numbers are unchanged by simultaneous conjugation and by extension along an embedding of division rings, by elimination.
+
+\subsection{Discarding permuted summands}
+Return to the group of Section~\ref{group}. Suppose the evaluation permutes the nonzero summands of a direct sum decomposition of $V$. Pass first to each orbit separately. Its summands have a common dimension $k$. For an orbit of size $n\ge2$, denote the restricted evaluation by $B$ and the induced permutation matrices over $\F_2$ by $\pi$.
+
+The span of all basis differences along generator edges is the augmentation hyperplane because the orbit is transitive. Thus $\mi(\pi)=n-1$. For each relator the kernel of $r(B)-I$ on the summands of one cycle of its permutation has dimension at most $k$, since the coordinate in one summand determines all the others. The kernel of the corresponding permutation difference has dimension exactly one per cycle in every characteristic. Hence
+\[
+ \al(B)\ge k\al(\pi),\qquad
+ kn\le 2k\mi(\pi)\le 2C_2\al(B),\qquad
+ \ze(B)\le 2m C_2\al(B).
+\]
+No assumption on the entries inside the blocks is needed. Fixed summands admit further reductions.
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+At any terminal piece $B$ of width at most $b$, either $\al(B)=0$, in which case $B$ is trivial and $\ze(B)=0$, or $\al(B)\ge1$, in which case $\ze(B)\le mb\al(B)$. For a terminal piece of characteristic in $P$ use Lemma~\ref{compare} and part 1. The estimate for nonsingleton orbits was just proved. Thus $\ze\le mK\al$ at every terminal piece, including discarded orbits.
+
+Propagate this \emph{same} inequality back to the original tuple using Lemma~\ref{flag}, \eqref{reduce} and additivity on direct sums. Apply the first inequality of Lemma~\ref{compare} once, at the original tuple. This proves \eqref{global}.
+\end{proof}
+
+\subsection{A bound for changes at intermediate steps}
+Write $L_R=\sum_{r\in\mathcal R}|r|$ and $L_F=\sum_{r\in\mathcal R}|r|^2$ for the lengths of the chosen words. If two invertible tuples $A,B$ in the same width satisfy $t=\max_s\rk(A_s-B_s)$, then
+\[
+ |\al(A)-\al(B)|\le L_R t,\qquad
+ |\ze(A)-\ze(B)|\le L_F t.
+\]
+The rank change on an inverse is the original rank change. Telescope each word, counting at most $|r|$ suffix terms of length at most $|r|$ for a column of $F$. Sum the resulting entry bounds. Thus if one also permits changes of invertible tuples in the reduction process at total cost $T$ (sum of local $t$ in original dimension units), then
+\begin{equation}\label{error}
+        \mi(A)\le(1+mK)\al(A)+(L_F+mK L_R)T .
+\end{equation}
+Here is a precise numerical form of the induction used in this argument.
+
+\begin{lemma}[Propagation on a finite tree]\label{num}
+Use nonnegative integers throughout. Label a node by $(z,a,T)$, with $z$ the cokernel dimension and $a$ the total relator rank. At leaves $T=0$. Allow any of the following leaf certificates:
+\begin{enumerate}
+\item $z\le md$, $d\le K$, $z\le mu$, and $a=0$ implies $u=0$.
+\item $z\le mu$ and $u\le Ka$.
+\item $z\le mkn$, $n\ge2$, $n-1\le cp$, $kp\le a$ and $2c\le K$. Here $p$ denotes a permutation residual rank.
+\end{enumerate}
+For two children require $z\le z_1+z_2$, $a_1+a_2\le a$ and $T=T_1+T_2$. For one child require $z\le z'+L_F t$, $a'\le a+L_R t$ and $T=T'+t$, allowing $t=0$. Then
+\[
+ z\le mK a+(L_F+mK L_R)T.
+\]
+If $u\le a+z$ at the root, it satisfies \eqref{error} with $u$ in place of $\mi(A)$.
+\end{lemma}
+\begin{proof}
+At a leaf the first condition gives $z=0$ or $a\ge1$ and $z\le mK$. The second gives the bound directly. The third gives $kn\le2kcp\le Ka$. Add child bounds at a split. For a unary step put $H=L_F+mK L_R$. Substitution gives $z\le mK(a+L_Rt)+HT'+L_Ft=mKa+HT$. Finally add $a$ once at the root. This proves the lemma and \eqref{error}.
+\end{proof}
+
+\begin{corollary}\label{poles}
+Fix any allowed local subring with residue characteristic $p>0$. For a tuple with $\mi(A)/d\to1$ and $\al(A)/d\to0$ along a sequence, in every choice of bases at least one generator or inverse has rank distance from the integral matrices at least $(c-o(1))d$, where one can take
+\[
+             c=\frac1{3(L_F+m C_p L_R)} .
+\]
+The subrings and the division rings may vary with the same $p$.
+\end{corollary}
+\begin{proof}
+In a common basis suppose every generator and inverse lies within rank $u$ of a matrix over $\mathcal O$. For a generator take integral approximants $B,C$ to the generator and inverse respectively. Then $\rk_D(I-BC)\le2u$ and the residue matrix $\bar B$ has nullity at most $2u$. By elimination over $\mathcal O$ using unit pivots, write $B$ in integral invertible coordinates as $\operatorname{diag}(I_j,B_0)$ where $\bar B_0=0$ and $d-j\le2u$. Replace $B_0$ by the identity and undo the coordinates. The result is invertible over $\mathcal O$ and within rank $3u$ of the generator. Apply the single-change argument of \eqref{error}, using only the residue bound $\ze(\bar A)\le m C_p\al(\bar A)$ on the changed tuple. Divide by $d$.
+\end{proof}
+
+This estimate controls the number of independent directions requiring correction, regardless of the magnitude of the denominators. For example it applies in characteristic zero with a $p$-adic valuation. It does not supply such a reduction for an arbitrary division ring. A local homomorphism to characteristic $p$ is in particular impossible from a unital subring of a division ring of a different positive characteristic.
+
+\section{The surviving finite tests}
+
+For an evaluation with $\ze>0$ define $q(A)=\al(A)/\ze(A)$. For the group constructed above, $\ze>0$ implies $\al>0$. By Lemma~\ref{flag} every invariant flag has at least one successive quotient of positive $\ze$ with ratio at most $q(A)$. The next statement also deals with ties and changes of coefficient division ring.
+
+\begin{proposition}\label{minimal}
+Suppose $\inf_{\ze(A)>0} q(A)=0$. For each sufficiently small $\delta>0$ take a tuple of least width with $\ze>0$ and $q\le\delta$, allowing all division rings. After any same-width change over any division ring with $\ze$ no smaller and $\al$ no larger, the tuple is nontrivial, irreducible and primitive. Its width tends to infinity as $\delta\to0$, and the residue characteristics that occur eventually avoid each fixed finite set of primes.
+\end{proposition}
+\begin{proof}
+The changed tuple still attains the threshold at the minimum width. In particular this applies to every finite sequence of scalar extensions, basis changes and admissible local reductions by \eqref{reduce}. A trivial tuple has zero cokernel by perfectness. A proper invariant subspace at any stage would give a smaller positive-cokernel piece with $q\le\delta$. Irreducibility makes any permuted decomposition transitive, and a nonsingleton orbit would imply $q\ge1/(2m C_2)$ by Section~\ref{reduction}. Enlarge $C_2$ to at least one if necessary. Finally $\al\ge1$ and $\ze\le md$ imply $d\ge1/(m\delta)$. Each fixed prime similarly gives $q\ge1/(mC_p)$.
+\end{proof}
+
+\begin{proposition}\label{criterion}
+The following conditions are equivalent for $G$.
+\begin{enumerate}
+\item The relator equations, the two inverse equations on each generator, and
+\begin{equation}\label{move}
+                       \sum_{s\in S}(A_s-I)Y_s=I
+\end{equation}
+admit simultaneous square matrix approximations over division rings, with rank of each residual divided by width tending to zero.
+\item $\inf_{\ze>0}q=0$.
+\item There are nontrivial irreducible evaluations with $\al/d\to0$. One may also require the conclusion of Proposition~\ref{minimal}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In part 1 repair each generator to an invertible matrix by mapping its kernel bijectively to an image complement while leaving a chosen kernel complement unchanged. The inverse equations ensure that the cost is $o(d)$ and the named inverse differs from the true one by rank $o(d)$. Fixed polynomial expressions change by rank $o(d)$ by telescoping. Thus $\al=o(d)$ and $\mi=d-o(d)$ by \eqref{move}. Lemma~\ref{compare} implies part 2. For the implication to part 3 use Proposition~\ref{minimal} and $\al/d\le m q$. Conversely the moved space is invariant, and is nonzero for a nontrivial tuple. By irreducibility it equals $V$. The block row $X(A)$ now has a right inverse, giving \eqref{move} exactly. Use true generator inverses.
+\end{proof}
+
+\subsection{Matroid transfer}
+A normalized Sylvester rank is a nonnegative rank on matrices over a unital ring, zero on zero and one on the unit, additive on block diagonals, bounded by the rank of either factor on products and at least the diagonal sum on block triangular matrices. Call a ring with such a rank a \emph{ranked ring}. Rank is invariant under invertible row and column operations. Subadditivity follows by factoring a sum through a block diagonal.
+
+In the group von Neumann algebra of $G$ use trace of the range projection, with ordinary sums over matrix indices. This is a normalized Sylvester rank \cite[Section 2]{J}. The word $h$ has infinite order, so its regular unitary has no nonzero fixed vector. Indeed a fixed vector in $\ell^2(G)$ would be constant on every infinite $\langle h\rangle$-orbit. Invert $1-h$ by bounded spectral calculus on $|1-h|\ge1/j$ and use zero on the complement. The inverse errors have ranks tending to zero by normality of trace. Take the product of these algebras modulo sequences of zero ultralimit rank for a nonprincipal ultrafilter on the positive integers. The ideal property and descent of the rank on each fixed block size follow by subadditivity and the product bound. This gives an exact ranked solution with $1-h$ invertible. The suffix identity for $h$ expresses $h-1$ as a right linear combination of generator differences, so right multiplication by $(h-1)^{-1}$ solves \eqref{move}.
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 3]
+Use the finite list $\EE$ of Proposition~\ref{criterion}(1), with the variables for inverses used at negative letters. Appendix~\ref{encoding} constructs a simple connected rank-three matroid $N_{\EE}$ for any such list. A solution over a ranked ring gives every finite tensor depth. Approximation of the matroid is equivalent to approximation of the equations, with the same sequence of characteristics. Set $M_G=N_{\EE}$ and apply Proposition~\ref{criterion}. Its distinguished point lies on exactly five lines.
+\end{proof}
+
+\begin{corollary}\label{marked}
+A second such matroid $M_h\in\UT$ is obtained by taking the presentation of $\Gamma$ and requiring $1-h$ to be invertible. Neither $M_h$ nor $M_G$ admits a skew approximation sequence in any fixed positive characteristic or an exact finite-width skew representation in any characteristic.
+\end{corollary}
+\begin{proof}
+The same spectral argument applies to $\Gamma$. Repair the generator inverses as in Proposition~\ref{criterion}. An approximate inverse forces $\rk_D(I-h(A))\ge d-o(d)$, contradicting \eqref{old} at fixed $p$. For $M_G$ use $\mi\ge d-o(d)$ and part 1 of the theorem. For exact representations the coordinate calculation in Appendix~\ref{encoding} works without errors, contradicting exact rigidity in either case.
+\end{proof}
+
+\section{Scope and verification}
+The passage to the perfect overgroup replaces the requirement of full rank for one marked word by a right inverse for the whole row of generator differences. We have proved neither that the two candidates are equivalent nor that either is outside $\LS$. The remaining question for $M_G$ is whether the primitive irreducible evaluations in \eqref{test} exist with arbitrarily small relative relator rank in characteristic zero or in unbounded positive characteristics.
+
+\lead{Machine-checked statements.}
+In the Lean namespace \texttt{FoxRanks}, \texttt{fox} proves the action of one column in \eqref{foxid} on a vector under explicit additive identities. The theorems \texttt{propagate} and \texttt{descent} prove Lemma~\ref{num}. The theorem \texttt{select} proves the binary flag selection in Proposition~\ref{minimal} with threshold $ba\le hz$ for natural numbers $b,h$. Rational thresholds suffice by density. These checks assume the local numerical inequalities. The group construction, the matrix rank arguments establishing those inequalities and the transfer are mathematical proofs in the text. The accompanying Python script exercises the finite identities on small examples.
+
+\lead{Materials.}
+The source, formal statements, proofs and computational checks are available at \url{https://github.com/jacobalansussman/matroid-fox-ranks}.
+
+\lead{Contributions.}
+Jacob A. Sussman directed the investigation. OpenAI ChatGPT and Codex generated the mathematical arguments, exposition, computational tests and Lean code. The manuscript awaits independent mathematical review.
+
+\appendix
+\section{The common word}\label{allp}
+
+Here are details of the external input to \eqref{old}. By \cite[Propositions 3.1, 3.2, 4.1 and 4.8, Theorem 3.6 and the end of Section 4]{J}, for each prime $p$ there is a finite bipartite incidence graph on $V,\mathcal F$ of girth at least fourteen, a prime $\ell\ne p$, and $n$ by $n$ matrices $W_v$ over a finite extension $k/\F_p$ such that
+\[
+ \deg(v)=\ell+1,\qquad
+ \sum_{v\in V}W_v=I_n,\qquad
+ \sum_{v\in f}W_v=0\ (f\in\mathcal F),\qquad
+ r=\sum_v\rk_k W_v<n\ell^2 .
+\]
+Summing the edge equations gives $p\mid\ell+1$. The data can be sought by exhaustive search since these checks are finite.
+
+Take $K_v=C_\ell^2$ at each vertex and $C_\ell$ at each $f$. Match the incident edges at $v$ to the order-$\ell$ subgroups of $K_v$ bijectively and identify their chosen generators with the corresponding generators at $f$. The local groups embed in the resulting group $N$ by the girth criterion of \cite[Proposition 3.1]{J}. For a finite subgroup $L$ of invertible order let $P_L$ be its average. The weighted identity in $k[N]$ is
+\[
+                         \sum_v W_vP_{K_v}=I_n .
+\]
+Indeed after multiplication by $\ell^2=1$ every term away from the identity cancels by the edge equations.
+
+In $N\times\langle z\rangle$ with $z$ of order $\ell$, use HNN extensions to realize by conjugations $u_{v,\psi}$ the automorphisms of $K_v\times\langle z\rangle$ given by $x\mapsto xz^{\psi(x)}$ and $z\mapsto z$, for all homomorphisms $\psi:K_v\to\ZZ/\ell$. Put $u_{v,0}=1$. Denote the new group by $B_p$. Set $e=1-P_{\langle z\rangle}$ and $R_v=eP_{K_v}$. The $\ell^2$ conjugates $u_{v,\psi}R_vu_{v,\psi}^{-1}$ are orthogonal idempotents summing to $e$ over every field where $\ell$ is invertible. Distinct graph subgroups together generate $K_v\times\langle z\rangle$, whose average $e$ kills. In the sum, every $x\ne1$ in $K_v$ gives all values of $\psi(x)$ equally often, leaving only the identity contribution.
+
+Over $k$ factor $eI_n=\sum_v W_vR_v$ through the diagonal carrying $\rk W_v$ copies of $R_v$ for each $v$, by decomposing $W_v$ into column-row products. Take $\ell^2$ copies. The copies for each individual $R_v$ factor through one copy of $e$ since
+\[
+             R_v u_{v,\psi}^{-1} e u_{v,\phi} R_v
+                          =\delta_{\psi\phi} R_v.
+\]
+After replacing $k$ by its regular matrices over $\F_p$ this yields an identity $U(eI_{ar})V'=eI_{an\ell^2}$, with $a=[k:\F_p]$.
+
+Adjoin one free letter $t_p$ to each $B_p$. The word $h_p=z_p t_p z_p t_p^{-1}$ has infinite order by free product normal form. Amalgamate the groups along these infinite cyclic subgroups to obtain a common $h$. The countable recursively presented group embeds in a finitely presented $\Gamma$ by Higman's theorem \cite{H}. For the countable-to-finite generator step, take the free product with $F(b,c)$. If the old generators are $g_i$, both lists $w_i=b^icb^{-i}$ and $g_iw_i$ freely generate, the latter by projection. One stable letter conjugating the former to the latter expresses the $g_i$ in three generators, and substitution preserves recursive enumerability.
+
+Choose words for the finite certificate at $p$ in this presentation. The rectangular identity and $1-h=(1-z_p)e+z_p t_p(1-z_p)e t_p^{-1}$ hold in $\F_p[\Gamma]$. Each discrepancy over the free group ring is a finite sum of multiples of defining relator differences. At an invertible tuple their ranks are thus bounded by constants times $\al_\Gamma$. The rectangular identity bounds $a(n\ell^2-r)\rk e(A)$ by such an error and the second identity proves \eqref{old} in characteristic $p$. For an exact characteristic-zero representation the conjugate idempotents force the rank of $e$ to be divisible by $\ell^2$. These primes $\ell$ are unbounded since $p\mid\ell+1$. Taking $\ell^2$ above the width gives $e=0$ for that prime, so $z_p$ and $h$ act trivially.
+
+\section{Encoding the equations by incidences}\label{encoding}
+
+We give the construction used in both applications. Its input is a finite system $\EE$ of polynomial equations over $\ZZ$ in noncommuting variables. Approximation means square matrix substitutions over division rings with each residual rank divided by width tending to zero. The unit is always the identity of the full matrix ring. We will prove the following statement.
+
+\begin{proposition}\label{transfer}
+There is a finite simple connected rank-three matroid $N_{\EE}$ with a point on exactly five lines such that:
+\begin{enumerate}
+\item if $\EE$ has a solution in a ranked ring, $N_{\EE}\in\UT$;
+\item $N_{\EE}\in\LS$ if and only if $\EE$ is approximable. The two transformations preserve the characteristic at each step;
+\item any exact finite-width skew representation yields an exact matrix solution over the opposite division ring.
+\end{enumerate}
+\end{proposition}
+
+\begin{lemma}\label{rankpoly}
+Given a Sylvester matrix rank, taking the rank of selected column blocks in any matrix gives a polymatroid in $\UT$. The same holds for row blocks.
+\end{lemma}
+\begin{proof}
+For columns write $P,Q,S$ for the left-only, common and right-only columns in that order. In the block diagonal of $[P\ Q]$ and $[Q\ S]$, add the second row block to the first, then subtract the first copy of $Q$ from the second and reorder. This gives
+\[
+                \begin{pmatrix} P&Q&S&0\\0&0&S&Q\end{pmatrix}.
+\]
+Block triangularity gives submodularity. Monotonicity and normalization are immediate. Replace each column block $A$ by the three columns of blocks $(A,0)^t,(0,A)^t,(A,A)^t$, where the notation means vertical stacking without transposing entries. Each two give two independent copies by integer operations and the third is redundant. Iterate. The row version follows by transposing into the opposite ring, with its induced rank. Positive rescaling and pointwise limits also preserve tower feasibility by finite-depth compactness. Indeed, at depth $i$ the total rank is $2^i$ times the original total, so finitely many coordinates at bounded depth range over a bounded set with closed constraints.
+\end{proof}
+
+\subsection{Two separated operators suffice}\label{coding}
+For any finite list $\EE$ in variables $z_1,\ldots,z_g$ we want to use just two nonconstant left multipliers $x,y$. We may add an unused variable so $g\ge1$. For a ranked ring $R$ the amplified rank on $M_l(R)$ is the old block rank divided by $l$. We use the term \emph{asymptotically full} for a square matrix of fixed block order $b$ whose rank in the amplified normalization tends to $b$.
+
+\begin{lemma}\label{two}
+There are explicit integer noncommutative polynomials $P_i(x,y)$ with the following property. For every tuple $z_i$ in a ranked ring $R$, there are amplifications and substitutions $X,Y$ such that
+\begin{equation}\label{pair}
+ P_i(X,Y)=z_i I,\qquad X,\ Y,\ X-1,\ Y-1,\ X-Y
+                     \quad\text{are asymptotically full}.
+\end{equation}
+Here the equality is exact at each size and the rank assertion concerns the five indicated differences or entries.
+\end{lemma}
+\begin{proof}
+Use the polynomials in a central variable $t$
+\[
+ u=t(t-1),\qquad f_1=1+u,\qquad f_2=1+uf_1,\qquad
+ f_3=1+u^g f_1 f_2 .
+\]
+They are monic, pairwise comaximal in $\ZZ[t]$ and equal one at zero and one. Also $\deg f_3\ge g$. Take $X$ block diagonal with blocks multiplication by $t$ on $\ZZ[t]/(f_j)$ in the ordered power bases, subsequently extended to $R$. Both $X$ and $X-I$ are invertible. The three block projectors $Q_j$ are integer polynomials in $X$ by the Chinese remainder theorem.
+
+Let $Y_0$ have, in each of the four blocks $(1,2),(2,1),(2,3),(3,2)$, the single entry one in position $(1,1)$ and zeros elsewhere in that block. Put $z_1,\ldots,z_g$ down the beginning of the first column of block $(3,1)$. All unspecified entries are zero. Set $Y=Y_0+sI$ with $s$ a central shift, described below. Multiplication by the $Q_j$ on both sides recovers every off-diagonal block independently of $s$.
+
+The four single-entry blocks generate all matrix units together with $X$ and the projectors. Indeed their products link the first basis positions of every ordered pair of blocks including equal blocks. In each block the powers of $X$ on the first column vector up to degree $\deg f_j-1$ give the ordered basis. The first coordinate covector and its first $\deg f_j-1$ right multiples by $X$ form an integral basis of covectors. The first multiple is minus the last covector by the constant coefficient one, and the next multiples recover the preceding covectors one by one with leading coefficient $-1$. Thus multiplication and integer addition give the individual matrix units. Sandwich $Q_3YQ_1$ between them and sum the copies of its chosen entry along the full diagonal. These expressions are the promised $P_i$.
+
+Amplify by the forward shift $s$ on $N$ layers, zero at the last layer. Treat old coefficients as identical on every layer. For each of $Y,Y-I,Y-X$ restrict inputs to layers $0,\ldots,N-2$ and outputs to $1,\ldots,N-1$. The resulting triangular matrix has identity diagonal and gives normalized rank at least $1-1/N$. This proves \eqref{pair}.
+\end{proof}
+
+\subsection{A system linear in heights}
+Substitute $P_i(x,y)$ into $\EE$ and expand into signed words, using repetitions for integer coefficients. There is a finite list of height variables $b_j$ and signed sums of terms
+\begin{equation}\label{terms}
+                         1,\quad b_j,\quad x b_j,\quad y b_j
+\end{equation}
+required to vanish. Use one $b_\varnothing$ with $b_\varnothing-1=0$ and a height for each needed word and suffix. Require $b_{xs}=x b_s$ and $b_{ys}=y b_s$ as needed and use these heights in the expanded sums. Empty tautologies may be dropped. This is effective and no bound on the list length is required.
+
+If $\EE$ has an exact solution in a ranked ring, these sums can be made exactly zero in amplifications satisfying \eqref{pair}. Conversely exact vanishing in any unital ring recovers a solution of $\EE$ by substitution. The same decoding works in quotients by sequences of vanishing normalized rank. There is no need to reconstruct a preferred block decomposition in the reverse direction.
+
+
+\subsection{The labels}\label{incidence}
+
+For each $b_j$ take four separate share symbols, substituting their sum for $b_j$ in all signed lists and distributing the left multipliers. Let $\mathcal S$ denote the set of shares. Introduce distinct labels $[a,b]$ for $a\in\{1,x,y\}$, $b\in\mathcal S$. A term $ab$ uses this label, including $a=1$. The constant uses a separate label $\mathbf 1$. The formal zero label is $0$. We now have signed lists of labels. The padding construction below follows the separated cycles of \cite{G}.
+
+\subsection{Cycles}
+For each list of length $k\ge1$ use $2m$ edges of a cycle with $m=6k+7$. Number the edges from $0$ to $2m-1$ around the cycle, starting from a left vertex and alternating between left and right vertices. Put term $j$ ($0\le j<k$) at edge $6j+2$ for a positive sign or $6j+3$ for a negative one. Put zero at the opposite edge. Fill every remaining pair of opposite edges with a fresh padding label used only for that pair. As $m$ is odd the alternating sum of edge labels equals the desired list. Modulo $m$, successive occupied positions of original terms are at least five apart around the circle. Consequently adjacent labels are distinct, a shortest arc of length at least two contains a padding, and a shortest arc of length at least three contains two distinct paddings. Such an arc contains no repeated padding because it uses at most $m$ edges.
+
+\subsection{Points and lines}
+The following names and intended row forms specify the layout. The forms also fix the convention for multiplication in proofs. Coefficients act on the left. Put $H_0=U$. For the other $H_c$ use every label just defined, including the constant and all pads.
+\[
+\begin{array}{@{}ll@{}}
+\toprule
+\text{Point}&\text{Intended row form}\\
+\midrule
+ U,V,W&u,\ v,\ w\\
+ F_a\quad(a=1,x,y)&u+a w\\
+ G_b\quad(b\in\mathcal S)&w+bv\\
+ H_c\quad(c\ne0)&u-cv\\
+ \text{left vertex of height }t&w+t v\\
+ \text{right vertex of height }t&u+w+t v\\
+\bottomrule
+\end{array}
+\]
+Declare the four long lines
+\begin{align*}
+ &\{U,W,F_1,F_x,F_y\},\qquad \{U,V,\text{all }H_c\},\\
+ &\{V,W,\text{all }G_b,\text{all left vertices}\},\qquad
+   \{V,F_1,\text{all right vertices}\}.
+\end{align*}
+Add the triples $\{F_a,G_b,H_{[a,b]}\}$ and, for each cycle edge of label $c$, its two endpoints together with $H_c$. All remaining pairs are ordinary lines. Call the resulting matroid $N_{\EE}$.
+
+\begin{lemma}\label{layout}
+This prescription gives a simple connected rank-three matroid. Its point $V$ lies on exactly five lines.
+\end{lemma}
+\begin{proof}
+Two listed lines meet in at most one point. For the product triples this uses distinct ordered labels. For the edge triples it uses distinct adjacent labels. Product and edge triples can only share a direction $H_c$. Declare triples off the listed lines to be bases. For basis exchange, the two retained points determine one line and the other basis has a point outside it, necessarily outside the first basis if the exchange is required. Every pair extends to a basis. The four long lines connect all points by three-element circuits. The three long lines through $V$ contain every point except $F_x,F_y$. The two lines $VF_x,VF_y$ are ordinary, and the line $UW$ contains $F_1,F_x,F_y$.
+\end{proof}
+
+\subsection{Reading the equations from a representation}\label{read}
+For each ordered basis $B$ take its three columns of blocks $Z_B$ from a matrix with column blocks $Z_e$, each with three entries in a ring $R$. Consider the equations
+\begin{equation}\label{inc}
+ L_B Z_B=Z_B L_B=I_3,\qquad
+ (L_B Z_e)_b=0\quad\text{if }e\text{ lies on the line of } B\setminus\{b\}.
+\end{equation}
+For a skew approximation with denominator $k$, the total span has dimension $3k+o(k)$. Embed or project into dimension $3k$ with at most $o(k)$ loss on any set, and trim or pad bases of point spaces to blocks of $k$ columns. Each basis stack of columns $Z_B$ has nullity $o(k)$. Change that stack by rank $o(k)$ to an invertible matrix and let $L_B$ be the inverse of the changed matrix. Adjoining $Z_e$ to the two indicated changed blocks increases rank by $o(k)$, so the displayed zero block has rank $o(k)$. All these statements are simultaneous since the matroid is finite. Thus \eqref{inc} holds exactly over
+\[
+ R=\prod_i M_{k_i}(D_i)\big/
+     \{(A_i):\rk(A_i)/k_i\longrightarrow0\},
+\]
+where the denominator is a two-sided ideal by the rank inequalities. For an exact representation take the single matrix ring and the usual basis inverses.
+
+Assume now \eqref{inc}. Transpose to rows over the opposite ring. A basis is an invertible stack and on a line every point lies in the left span of any two distinct points, by completing the pair to a basis and using \eqref{inc}. A coefficient replacing an axis in a basis is a two-sided unit by elimination. We can rescale individual rows by left units and change ambient coordinates on the right.
+
+Make $U,V,W$ the standard rows. Normalize $F_1=u+w$ and $H_{\mathbf 1}=u-v$ by independent scalings of the $w,v$ coordinates, rescaling axes as needed. The listed lines then give the table with some $x,y$, shares, direction values and vertex heights. For example the coefficient of $w$ for a right vertex is a unit since it completes $U,V$ to a basis. After its normalization the coefficient of $u$ is one by membership in $VF_1$. The product triples force $[a,b]=ab$ since $F_a-aG_b=u-abv$. Edge triples give
+\begin{equation}\label{edge}
+                    t_{\rm right}-t_{\rm left}=-c .
+\end{equation}
+Going around each cycle gives the signed sum zero. Opposite repeated pads cancel. Summing each group of four shares recovers \eqref{terms}, hence a solution of $\EE$ in $R^{\rm op}$.
+
+For an approximation lift the finitely many entries of the solution in $R^{\rm op}$, transposing each block to $D_i^{\rm op}$. Every equation has normalized residual rank tending to zero. In the exact case the same transposition gives exact matrices. This proves part 3 and the forward implication in part 2.
+
+\subsection{Excluding additional incidences}\label{generic}
+Suppose first that $\EE$ has a solution in a ranked ring. Use Lemma~\ref{two} and the height construction to obtain $X,Y$ and the values of the $b_j$. Everything below also works for an approximating sequence over division rings. In that case take $z_i$ to be the approximate values, and evaluate the word heights exactly. Every final list residual then has normalized rank tending to zero. In either case let the shift length in Lemma~\ref{two} tend to infinity.
+
+Adjoin further independent central shifts, each on a new factor of $N$ layers as in Lemma~\ref{two}. Use distinct shifts for the first three shares of each height. Take the fourth share equal to the height minus the first three. Evaluate the labels $[a,b]$ by multiplication, with $a=1,X,Y$. Every pad and every starting height of a cycle has its own shift. Determine all remaining vertex heights by \eqref{edge} around the cycle, omitting its last edge. On that edge the residual is the signed list residual up to sign. All list lengths are fixed before $N$ increases.
+
+\begin{lemma}[One shift]\label{shift}
+If $A+sB$ is a square block matrix with $A,B$ independent of one shift $s$ and $B$ asymptotically full, then $A+sB$ is asymptotically full. If only one block row contains $s$, affinely, it suffices that replacing that row by its coefficient of $s$ gives an asymptotically full matrix.
+\end{lemma}
+\begin{proof}
+For the first claim use the shifted layers of Lemma~\ref{two}, obtaining a triangular submatrix with diagonal blocks $B$. For the second keep inputs on layers $0,\ldots,N-2$, the special row on $1,\ldots,N-1$ and all other outputs on $0,\ldots,N-2$. Group with matching input layers. The replaced matrix appears at each diagonal block and the constant part of the special row is strictly off the diagonal on one side. The normalized rank loss is at most the loss in the replaced matrix plus the block order divided by $N$.
+\end{proof}
+
+\subsection{Points other than cycle vertices}
+The three multipliers $1,X,Y$ and their pairwise differences are asymptotically full. Every share is asymptotically full and so is every difference of distinct shares. Indeed their sets of shifts have supports $\{1\},\{2\},\{3\},\{1,2,3\}$ in a private group of three. Two distinct shares therefore have a shift belonging to exactly one of them, with coefficient $\pm1$. Use Lemma~\ref{shift}.
+
+All distinct direction labels, including zero, have asymptotically full differences. For products with distinct shares take a shift in the symmetric difference of their supports. Its coefficient is a multiplier up to sign. For products on the same share with different multipliers use their difference times the share. Products of asymptotically full square matrices are asymptotically full by the Sylvester inequality $\rho(CD)\ge\rho(C)+\rho(D)-b$ for block order $b$. This follows by eliminating the identity in the triangular array with rows $(D,I)$ and $(0,C)$. Comparisons with the unit, zero or a pad follow by the same shift test or the constant difference one. Thus $ab-c$ has full limiting rank for every comparison except the declared product.
+
+For completeness, on each of $UW,UV,VW$ any two old points fill its coordinate plane in limiting rank by the preceding unit and difference tests. Every old point outside that plane gives full rank in the missing coordinate. Every remaining old triple has form $F_a,G_b,H_c$, and elimination gives exactly $ab-c$. This proves all required basis tests among the old points.
+
+\subsection{Cycle vertices}
+On the two lines $VW,VF_1$ all height differences of distinct non-$V$ points are asymptotically full. Within one cycle on one side take a shortest arc, which has a pad appearing once. For distinct cycles or one old point use a private starting shift. The old comparisons on $VW$ were checked above. A shortest arc crossing the omitted edge may include a list residual, which costs vanishing rank by subadditivity. Thus any pair on one vertical line fills its plane. Points outside have full missing coordinate, namely the $u$ coefficient for $VW$ and the difference of the $u,w$ coefficients for $VF_1$. For $F_x,F_y$ the latter uses $X-1,Y-1$. Triples containing two points on the line $UV$ at infinity and a vertex also have full rank.
+
+It remains to check triples involving cycle vertices not covered by those plane tests. If some cycle contributes just one vertex, use its independent starting shift in that row. Replacing the row by $V$ gives a full triple by the plane and direction tests, since the other two points are on distinct lines through $V$. More explicitly, after projection along $V$, the five directions are represented by
+\[
+               (1,0),\quad(0,1),\quad(1,1),\quad(1,X),\quad(1,Y),
+\]
+and every pair is asymptotically full. If the other two points had lain on the same line through $V$, that case would have been covered already.
+
+Otherwise two vertices of the same cycle are on opposite sides and the third point is old. Subtract the left row from the right to obtain $u+\Delta v$. With $H_c$ as third point the test is $\Delta+c$. For neighbors this gives exactly the designated edge up to the closing residual and all other directions have full differences. For nonneighbors a shortest arc has at least three edges, hence at least two distinct pads. At least one survives the comparison with $c$, giving full rank. With $V$ as third point the test is automatic. With any old point off $UV$ as third point, use the starting shift in the remaining left row, replacing it by $V$. The difference row and $V$ fill the line at infinity, and the old point supplies a full $w$ coefficient. Three vertices of the same cycle include a same-side pair, already handled.
+
+All declared lines have limiting rank two by their displayed row spans or the vanishing closing residual. Every pair extends to a basis. Thus the limiting row ranks on all sets are exactly $r_{N_{\EE}}$. For ranked rings each of these rank functions admits arbitrarily many tensor steps by Lemma~\ref{rankpoly} in the appendix, and the same holds for the limit by compactness at every fixed depth. For matrices the row spaces are left spaces, equivalently right spaces over the opposite division ring. This proves the remaining assertions of Proposition~\ref{transfer}.
+
+\begin{thebibliography}{9}
+\bibitem{B} K. B\'erczi, B. Geh\'er, A. Imolay, L. Lov\'asz, C. Padr\'o and T. Schwarcz, \href{https://arxiv.org/abs/2507.10709v2}{\emph{Interaction between skew-representability, tensor products, extension properties, and rank inequalities}}, arXiv:2507.10709v2.
+\bibitem{Fox} R. H. Fox, \emph{Free differential calculus. I. Derivation in the free group ring}, Ann. of Math. (2) \textbf{57} (1953), 547--560.
+\bibitem{J} A. Jaikin-Zapirain, \href{https://arxiv.org/abs/2611.08268}{\emph{A note on the OpenAI construction of counterexamples to the Kaplansky direct-finiteness conjecture}}, arXiv:2611.08268, Sections 2--4.
+\bibitem{N} G. Higman, B. H. Neumann and H. Neumann, \emph{Embedding theorems for groups}, J. London Math. Soc. \textbf{24} (1949), 247--254.
+\bibitem{H} G. Higman, \emph{Subgroups of finitely presented groups}, Proc. Roy. Soc. London Ser. A \textbf{262} (1961), 455--475.
+\bibitem{G} \href{https://hexagonmath.org/pdf/2612.03102v1}{\emph{Multilinear characteristic sets of matroids}}, Hexagon 2612.03102v1, December 16, 2026, Sections 4--5.
+\bibitem{CLW} Y. Chen, A. Li and S. Wang, \href{https://arxiv.org/abs/2612.26370}{\emph{Skew characteristic sets of matroids}}, arXiv:2612.26370.
+\end{thebibliography}
+\end{document}
