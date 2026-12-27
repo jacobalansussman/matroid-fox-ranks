@@ -5,7 +5,7 @@
   "formal_statement": "namespace FoxRanks\ntheorem fox {S V : Type} [DecidableEq S] (z : V) (add sub : V → V → V) (neg : V → V)\n    (A B : S → V → V) (X : (S → V) → V)\n    (inv : ∀ s v, A s (B s v) = v)\n    (cancel : ∀ a b c, add (sub a b) (sub b c) = sub a c)\n    (flip : ∀ a b, neg (sub a b) = sub b a)\n    (self : ∀ a, sub a a = z)\n    (xz : X (fun _ => z) = z)\n    (xa : ∀ u v, X (fun i => add (u i) (v i)) = add (X u) (X v))\n    (xn : ∀ u, X (fun i => neg (u i)) = neg (X u))\n    (xs : ∀ s v, X (atSlot z s v) = sub (A s v) v)\n    (w : List (S × Bool)) (v : V) :\n    X (column z add neg A B w v) = sub (act A B w v) v := by sorry\nend FoxRanks",
   "natural_language_statement": "Acting on the signed suffix column by the generator-difference row telescopes to the word action minus the original vector under the given additive and inverse laws.",
   "preamble": "import Definitions.Def_FoxRankData",
-  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Equation (4))",
+  "source": "Jacob Sussman, Fox ranks under iterated reduction, 27 December 2026 (Equation (4))",
   "tags": [
     "group-theory",
     "matroids"

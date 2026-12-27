@@ -9,20 +9,19 @@ project:
     threshold to a positive-cokernel child. The geometric and group inputs
     to these results are separate from these four formal statements.
   authors:
-    - Jacob A. Sussman
+    - Jacob Sussman
   responsible_maintainers:
-    - Jacob A. Sussman
+    - Jacob Sussman
   license: Apache-2.0
 classification:
   arxiv: ["math.GR", "math.CO"]
   msc2020: ["20F05", "15A03", "05B35"]
 sources:
   - title: "Fox ranks under iterated reduction"
-    authors: ["Jacob A. Sussman"]
+    authors: ["Jacob Sussman"]
     type: paper
     relationship: formalizes
     location: "paper/main.tex in this repository, equation (4), Lemma 4.1 and Proposition 5.1"
-    id: "https://github.com/jacobalansussman/matroid-fox-ranks/blob/main/paper/Fox-Ranks.pdf"
     note: "Four components of the paper, as specified in alignment."
     license: Apache-2.0
   - title: "Free differential calculus. I. Derivation in the free group ring"
@@ -52,7 +51,7 @@ automation:
         OpenAI ChatGPT and Codex developed the arguments, wrote the Lean
         declarations and proofs and ran Lean, export comparison, additional
         kernel checks and exact finite Python experiments.
-  notes: "Jacob A. Sussman directed the project. No independent human review is claimed."
+  notes: "Jacob Sussman directed the project. No independent human review is claimed."
 fidelity:
   divergences: >-
     The word identity is evaluated on a vector under explicit additive laws.

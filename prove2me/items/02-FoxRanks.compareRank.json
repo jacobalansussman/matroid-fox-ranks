@@ -5,7 +5,7 @@
   "formal_statement": "namespace FoxRanks\ntheorem compareRank {m q d : ℕ} {D : Type} [DivisionRing D]\n    (R : Fin q → List (Fin m × Bool)) (hp : perfectInfinite R)\n    (A : Fin m → (Fin d → D) ≃ₗ[D] (Fin d → D)) :\n    moved A ≤ alpha R A + zeta R A ∧ zeta R A ≤ m * moved A := by sorry\nend FoxRanks",
   "natural_language_statement": "For the infinite perfect presentations used here, the moved dimension is at most the sum of the residual and cokernel dimensions. The cokernel dimension is at most the number of generators times the moved dimension.",
   "preamble": "import Definitions.Def_FoxRankData",
-  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Lemma 3.1)",
+  "source": "Jacob Sussman, Fox ranks under iterated reduction, 27 December 2026 (Lemma 3.1)",
   "tags": [
     "group-theory",
     "matroids"

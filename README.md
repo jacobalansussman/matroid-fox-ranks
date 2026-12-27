@@ -1,6 +1,6 @@
 # Fox ranks under iterated reduction
 
-**Jacob A. Sussman** · [Paper](paper/Fox-Ranks.pdf) · [pdfLaTeX source](paper/main.tex) · [Four formal statements](Challenge.lean) · [Proofs](Solution.lean)
+**Jacob Sussman** · [Paper](paper/Fox-Ranks.pdf) · [pdfLaTeX source](paper/main.tex) · [Four formal statements](Challenge.lean) · [Proofs](Solution.lean)
 
 How can we keep a bound when we repeatedly pass to smaller pieces of a matrix tuple? The paper tracks the cokernel dimension of a right Fox matrix. Across an invariant flag this dimension is at most the sum on the pieces, while the relator error dominates the sum on the pieces. Applying the moved-space comparison once at the root avoids a loss for every level.
 
@@ -38,4 +38,4 @@ Build the article by running `pdflatex -no-shell-escape -halt-on-error main.tex`
 
 ## Contributions and license
 
-Jacob A. Sussman directed the investigation. OpenAI ChatGPT and Codex generated the mathematical arguments, text, Lean proofs and computational checks. This is a research draft awaiting independent mathematical review. The repository is released under the [Apache License 2.0](LICENSE).
+Jacob Sussman directed the investigation. OpenAI ChatGPT and Codex generated the mathematical arguments, text, Lean proofs and computational checks. This is a research draft awaiting independent mathematical review. The repository is released under the [Apache License 2.0](LICENSE).

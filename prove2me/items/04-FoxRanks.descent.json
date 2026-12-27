@@ -5,7 +5,7 @@
   "formal_statement": "namespace FoxRanks\ntheorem descent {m K F R z a t u : Nat} (tree : Tree m K F R z a t) (lower : u ≤ a + z) :\n    u ≤ (1 + m*K)*a + (F + m*K*R)*t := by sorry\nend FoxRanks",
   "natural_language_statement": "Under the numerical tree hypotheses and the root comparison, the moved dimension is at most $(1+mK)a+(F+mKR)t$.",
   "preamble": "import Definitions.Def_FoxRankData",
-  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Lemma 4.1 and equation (5))",
+  "source": "Jacob Sussman, Fox ranks under iterated reduction, 27 December 2026 (Lemma 4.1 and equation (5))",
   "tags": [
     "group-theory",
     "matroids"

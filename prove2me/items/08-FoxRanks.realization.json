@@ -5,7 +5,7 @@
   "formal_statement": "namespace FoxRanks\ntheorem realization {m q : ℕ} (R : Fin q → List (Fin m × Bool)) (hm : 0 < m)\n    (hp : perfectInfinite R) (hb : primeBounds R)\n    (hg : ∃ g : PresentedGroup (Set.range fun j => word (R j)), ∀ k : ℕ, 0 < k → g ^ k ≠ 1) :\n    ∃ (e : ℕ) (r : Set (Fin e) → ℕ), connectedThree r ∧\n      (∀ n, tower n (fun X => (r X : ℝ))) ∧ (inLimit r ↔ tests R false) := by sorry\nend FoxRanks",
   "natural_language_statement": "Under perfectness, the prime bounds and existence of an infinite-order element, some finite simple connected rank-three matroid admits all tensor depths and lies in the limit class exactly when the presentation admits the small-error irreducible tests.",
   "preamble": "import Definitions.Def_FoxRankData",
-  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Theorem 1.1(3) and Appendix B)",
+  "source": "Jacob Sussman, Fox ranks under iterated reduction, 27 December 2026 (Theorem 1.1(3) and Appendix B)",
   "tags": [
     "group-theory",
     "matroids"

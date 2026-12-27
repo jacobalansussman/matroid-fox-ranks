@@ -5,7 +5,7 @@
   "formal_statement": "namespace FoxRanks\ntheorem propagate {m K F R z a t : Nat} (tree : Tree m K F R z a t) :\n    z ≤ m*K*a + (F + m*K*R)*t := by sorry\nend FoxRanks",
   "natural_language_statement": "The local leaf and transition inequalities imply the same bound on the cokernel at every depth, with additive linear cost for perturbations.",
   "preamble": "import Definitions.Def_FoxRankData",
-  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Lemma 4.1)",
+  "source": "Jacob Sussman, Fox ranks under iterated reduction, 27 December 2026 (Lemma 4.1)",
   "tags": [
     "group-theory",
     "matroids"

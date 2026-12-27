@@ -1,6 +1,6 @@
 # Fox ranks under iterated reduction
 
-One **ResearchPaper** mission for [the article](https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf). This is an offline draft. No mission, proof or proposal has been sent to the platform.
+One **ResearchPaper** mission for [the article by Jacob Sussman](../paper/Fox-Ranks.pdf). This is an offline draft. No mission, proof or proposal has been sent to the platform.
 
 ## What the goals say
 
