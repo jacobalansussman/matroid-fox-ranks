@@ -1,0 +1,13 @@
+{
+  "kind": "theorem",
+  "theorem_name": "FoxRanks.select",
+  "theorem_title": "Selection from an invariant flag",
+  "formal_statement": "namespace FoxRanks\ntheorem select {z a z₁ z₂ a₁ a₂ b h : Nat}\n    (pos : 0 < z) (ratio : b*a ≤ h*z)\n    (cz : z ≤ z₁+z₂) (ca : a₁+a₂ ≤ a) :\n    (0 < z₁ ∧ b*a₁ ≤ h*z₁) ∨ (0 < z₂ ∧ b*a₂ ≤ h*z₂) := by sorry\nend FoxRanks",
+  "natural_language_statement": "If a binary split obeys the two rank inequalities, at least one child with positive cokernel attains the same cross-multiplied threshold as its positive-cokernel parent.",
+  "preamble": "import Definitions.Def_FoxRankData",
+  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Proposition 5.1)",
+  "tags": [
+    "group-theory",
+    "matroids"
+  ]
+}

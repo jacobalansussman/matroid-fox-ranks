@@ -1,0 +1,13 @@
+{
+  "kind": "theorem",
+  "theorem_name": "FoxRanks.candidate",
+  "theorem_title": "A rank-three candidate with stable tests",
+  "formal_statement": "namespace FoxRanks\ntheorem candidate :\n    ∃ (m q : ℕ) (R : Fin q → List (Fin m × Bool)) (e : ℕ) (r : Set (Fin e) → ℕ),\n      0 < m ∧ perfectInfinite R ∧ primeBounds R ∧ connectedThree r ∧\n      (∀ n, tower n (fun X => (r X : ℝ))) ∧ (inLimit r ↔ tests R false) ∧\n      (inLimit r → tests R true) := by sorry\nend FoxRanks",
+  "natural_language_statement": "There exist a finite presentation with the stated prime bounds and a simple connected rank-three matroid with tensor towers at every depth. Limit representability is equivalent to existence of nontrivial irreducible evaluations with arbitrarily small relative relator rank. In that case one can require rigidity after all same-width changes which weakly improve both ranks.",
+  "preamble": "import Definitions.Def_FoxRankData",
+  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Theorem 1.1(1,3))",
+  "tags": [
+    "group-theory",
+    "matroids"
+  ]
+}

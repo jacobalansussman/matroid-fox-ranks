@@ -1,0 +1,13 @@
+{
+  "kind": "theorem",
+  "theorem_name": "FoxRanks.minimal",
+  "theorem_title": "Stable irreducible tests",
+  "formal_statement": "namespace FoxRanks\ntheorem minimal {m q : ℕ} (R : Fin q → List (Fin m × Bool)) (hm : 0 < m)\n    (hp : perfectInfinite R) (hb : primeBounds R) (ht : tests R false) :\n    tests R true := by sorry\nend FoxRanks",
+  "natural_language_statement": "For an infinite perfect presentation with the prime bounds, nontrivial irreducible evaluations of arbitrarily small relative relator rank can be chosen to retain nontriviality, irreducibility and primitivity under every monotone same-width change.",
+  "preamble": "import Definitions.Def_FoxRankData",
+  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Propositions 5.1 and 5.2)",
+  "tags": [
+    "group-theory",
+    "matroids"
+  ]
+}

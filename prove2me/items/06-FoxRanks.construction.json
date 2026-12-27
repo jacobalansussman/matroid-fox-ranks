@@ -1,0 +1,13 @@
+{
+  "kind": "theorem",
+  "theorem_name": "FoxRanks.construction",
+  "theorem_title": "A single perfect presentation",
+  "formal_statement": "namespace FoxRanks\ntheorem construction :\n    ∃ (m q : ℕ) (R : Fin q → List (Fin m × Bool)),\n      0 < m ∧ perfectInfinite R ∧ primeBounds R ∧\n      ∃ g : PresentedGroup (Set.range fun j => word (R j)), ∀ k : ℕ, 0 < k → g ^ k ≠ 1 := by sorry\nend FoxRanks",
+  "natural_language_statement": "There exists a finitely presented infinite perfect group with an element of infinite order, exact rigidity in all characteristics and a uniform moved-space bound separately in each prime characteristic.",
+  "preamble": "import Definitions.Def_FoxRankData",
+  "source": "https://github.com/jacobalansussman/matroid-fox-ranks/blob/23091c74a9735bd6cfede96c3389ddac7273c27d/paper/Fox-Ranks.pdf (Theorem 1.1(1) and Appendix A)",
+  "tags": [
+    "group-theory",
+    "matroids"
+  ]
+}

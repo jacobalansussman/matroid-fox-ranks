@@ -1,0 +1,61 @@
+{
+  "goal_names": [
+    "FoxRanks.candidate",
+    "FoxRanks.descent"
+  ],
+  "milestones": [
+    {
+      "theorem_name": "FoxRanks.fox",
+      "milestone_title": "Equation (4) — Right Fox column on one vector",
+      "milestone_description": "Acting on the signed suffix column by the generator-difference row telescopes to the word action minus the original vector under the given additive and inverse laws."
+    },
+    {
+      "theorem_name": "FoxRanks.compareRank",
+      "milestone_title": "Lemma 3.1 — Cokernel comparison",
+      "milestone_description": "For the infinite perfect presentations used here, the moved dimension is at most the sum of the residual and cokernel dimensions. The cokernel dimension is at most the number of generators times the moved dimension."
+    },
+    {
+      "theorem_name": "FoxRanks.propagate",
+      "milestone_title": "Lemma 4.1 — Propagation through a finite tree",
+      "milestone_description": "The local leaf and transition inequalities imply the same bound on the cokernel at every depth, with additive linear cost for perturbations."
+    },
+    {
+      "theorem_name": "FoxRanks.select",
+      "milestone_title": "Proposition 5.1 — Selection from an invariant flag",
+      "milestone_description": "If a binary split obeys the two rank inequalities, at least one child with positive cokernel attains the same cross-multiplied threshold as its positive-cokernel parent."
+    },
+    {
+      "theorem_name": "FoxRanks.construction",
+      "milestone_title": "Theorem 1.1(1) and Appendix A — A single perfect presentation",
+      "milestone_description": "There exists a finitely presented infinite perfect group with an element of infinite order, exact rigidity in all characteristics and a uniform moved-space bound separately in each prime characteristic."
+    },
+    {
+      "theorem_name": "FoxRanks.minimal",
+      "milestone_title": "Propositions 5.1 and 5.2 — Stable irreducible tests",
+      "milestone_description": "For an infinite perfect presentation with the prime bounds, nontrivial irreducible evaluations of arbitrarily small relative relator rank can be chosen to retain nontriviality, irreducibility and primitivity under every monotone same-width change."
+    },
+    {
+      "theorem_name": "FoxRanks.realization",
+      "milestone_title": "Theorem 1.1(3) and Appendix B — Realization of the test by a matroid",
+      "milestone_description": "Under perfectness, the prime bounds and existence of an infinite-order element, some finite simple connected rank-three matroid admits all tensor depths and lies in the limit class exactly when the presentation admits the small-error irreducible tests."
+    }
+  ],
+  "proof_files": [
+    {
+      "theorem_name": "FoxRanks.fox",
+      "path": "proofs/fox.lean"
+    },
+    {
+      "theorem_name": "FoxRanks.propagate",
+      "path": "proofs/propagate.lean"
+    },
+    {
+      "theorem_name": "FoxRanks.descent",
+      "path": "proofs/descent.lean"
+    },
+    {
+      "theorem_name": "FoxRanks.select",
+      "path": "proofs/select.lean"
+    }
+  ]
+}
